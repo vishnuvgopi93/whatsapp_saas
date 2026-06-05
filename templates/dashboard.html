@@ -1,0 +1,249 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<!-- HEADER -->
+
+<div class="page-header">
+
+    <div>
+
+        <h1 class="page-title">
+
+            Dashboard
+
+        </h1>
+
+        <p class="page-subtitle">
+
+            Monitor campaigns, contacts
+            and WhatsApp engagement.
+
+        </p>
+
+    </div>
+
+</div>
+
+<!-- STATS -->
+
+<div class="stats-grid">
+
+    <!-- CONTACTS -->
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            👥
+        </div>
+
+        <div>
+
+            <h2>
+                {{ total_contacts }}
+            </h2>
+
+            <p>
+                Total Contacts
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- CAMPAIGNS -->
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            📢
+        </div>
+
+        <div>
+
+            <h2>
+                {{ campaign_count }}
+            </h2>
+
+            <p>
+                Campaigns
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- INBOX -->
+
+    <div class="stat-card">
+
+        <div class="stat-icon">
+            💬
+        </div>
+
+        <div>
+
+            <h2>
+                {{ inbox_count }}
+            </h2>
+
+            <p>
+                Inbox Messages
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- DASHBOARD GRID -->
+
+<div class="dashboard-grid">
+
+    <!-- CONTACT INSIGHTS -->
+
+    <div class="dashboard-card">
+
+        <div class="card-header">
+
+            <h2>
+                Contact Insights
+            </h2>
+
+        </div>
+
+        <div class="insight-list">
+
+            <div class="insight-item">
+
+                <span>
+                    Opted In
+                </span>
+
+                <strong>
+                    {{ opted_in_count }}
+                </strong>
+
+            </div>
+
+            <div class="insight-item">
+
+                <span>
+                    Opted Out
+                </span>
+
+                <strong>
+                    {{ opted_out_count }}
+                </strong>
+
+            </div>
+
+            <div class="insight-item">
+
+                <span>
+                    Organic Leads
+                </span>
+
+                <strong>
+                    {{ organic_count }}
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- CAMPAIGN PERFORMANCE -->
+
+    <div class="dashboard-card">
+
+        <div class="card-header">
+
+            <h2>
+                Campaign Performance
+            </h2>
+
+        </div>
+
+        <div class="campaign-summary">
+
+            {% for campaign in campaigns[:5] %}
+
+                <div class="campaign-item">
+
+                    <div>
+
+                        <strong>
+                            {{ campaign.name }}
+                        </strong>
+
+                        <p>
+                            {{ campaign.category }}
+                        </p>
+
+                    </div>
+
+                    <div class="campaign-metrics">
+
+                        <span>
+                            {{
+                                get_campaign_sent_count(
+                                    campaign.id
+                                )
+                            }}
+                            Sent
+                        </span>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- QUICK ACTIONS -->
+
+<div class="dashboard-actions">
+
+    <a
+        href="/contacts"
+        class="dashboard-action-btn"
+    >
+        Manage Contacts
+    </a>
+
+    <a
+        href="/template-library"
+        class="dashboard-action-btn"
+    >
+        Open Templates
+    </a>
+
+    <a
+        href="/campaigns"
+        class="dashboard-action-btn"
+    >
+        Launch Campaign
+    </a>
+
+    <a
+        href="/inbox"
+        class="dashboard-action-btn"
+    >
+        Open Inbox
+    </a>
+
+</div>
+
+{% endblock %}

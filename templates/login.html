@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+
+{% block title %}
+Login
+{% endblock %}
+
+{% block topbar_navigation %}
+{% endblock %}
+
+{% block content %}
+
+<div class="auth-page">
+
+<div class="modern-auth-layout">
+
+    <!-- LEFT -->
+
+    <div class="auth-left">
+
+        <div class="modern-auth-hero">
+
+            <div class="hero-badge">
+                🚀 Ai Powered WhatsApp SaaS Platform
+            </div>
+
+            <h1>
+                Automate Your
+                <span class="hero-green">
+                    WhatsApp Business
+                </span>
+                In One Platform
+            </h1>
+
+            <p>
+                Send campaigns, manage conversations, track customer engagement and scale your WhatsApp communication effortlessly.
+            </p>
+
+        </div>
+
+        <!-- FEATURES -->
+
+        <div class="hero-mini-stats">
+
+            <div class="hero-stat">
+
+                <h3>📢 Broadcast Campaigns</h3>
+
+                <p>
+                    Launch WhatsApp campaigns to thousands of contacts instantly.
+                </p>
+
+            </div>
+
+            <div class="hero-stat">
+
+                <h3>💬 Live Inbox</h3>
+
+                <p>
+                    Manage realtime customer conversations from one inbox.
+                </p>
+
+            </div>
+
+            <div class="hero-stat">
+
+                <h3>📄 Smart Templates</h3>
+
+                <p>
+                    Create reusable WhatsApp message templates easily.
+                </p>
+
+            </div>
+
+            <div class="hero-stat">
+
+                <h3>📊 Analytics Dashboard</h3>
+
+                <p>
+                    Track campaign performance and engagement metrics.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="auth-right">
+
+        <div class="modern-auth-card">
+
+            <div class="auth-logo">
+                WhatsApp SaaS
+            </div>
+
+            <h2 class="modern-auth-title">
+                Welcome Back
+            </h2>
+
+            <p class="modern-auth-subtitle">
+                Login to continue managing your business.
+            </p>
+
+            <form
+                method="POST"
+                class="auth-form"
+            >
+
+                <div class="form-group">
+
+                    <label>Email</label>
+
+                    <input
+                        type="email"
+                        name="email"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>Password</label>
+
+                    <input
+                        type="password"
+                        name="password"
+                        required
+                    >
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="auth-btn"
+                >
+
+                    Login
+
+                </button>
+
+            </form>
+
+            <div class="auth-footer">
+
+                Don't have an account?
+
+                <a href="{{ url_for('auth.signup') }}">
+                    Register
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+</div>
+{% endblock %}

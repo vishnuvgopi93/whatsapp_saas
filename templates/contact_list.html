@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Contact List</title>
+
+</head>
+
+<body>
+
+    <h1>Contact List</h1>
+
+    <!-- FILTERS -->
+
+    <a href="/contact-list?filter=all">
+        All Contacts
+    </a>
+
+    &nbsp; | &nbsp;
+
+    <a href="/contact-list?filter=opted_in">
+        Opted In
+    </a>
+
+    &nbsp; | &nbsp;
+
+    <a href="/contact-list?filter=opted_out">
+        Opted Out
+    </a>
+
+    <hr>
+
+    {% for contact in contacts %}
+
+        <div
+            style="
+                border:1px solid #ccc;
+                padding:15px;
+                margin-bottom:15px;
+            "
+        >
+
+            <h3>
+                {{ contact.name }}
+            </h3>
+
+            <p>
+                {{ contact.phone }}
+            </p>
+
+            <p>
+                {{ contact.consent_status }}
+            </p>
+
+        </div>
+
+    {% endfor %}
+
+</body>
+
+</html>

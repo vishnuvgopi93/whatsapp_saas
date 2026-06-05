@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Template Sender</title>
+</head>
+
+<body>
+
+    <!-- ========================= -->
+    <!-- NAVBAR -->
+    <!-- ========================= -->
+
+    <div
+        style="
+            margin-bottom:20px;
+        "
+    >
+
+        <a href="/">
+            Home
+        </a>
+
+        &nbsp; | &nbsp;
+
+        <a href="/dashboard">
+            Dashboard
+        </a>
+
+        &nbsp; | &nbsp;
+
+        <a href="/templates">
+            Templates
+        </a>
+
+        &nbsp; | &nbsp;
+
+        <a href="/contacts">
+            Contacts
+        </a>
+
+        &nbsp; | &nbsp;
+
+        <a href="/campaigns">
+            Campaigns
+        </a>
+
+        &nbsp; | &nbsp;
+
+        <a href="/inbox">
+            Inbox
+        </a>
+
+        &nbsp; | &nbsp;
+
+        <a href="/logout">
+            Logout
+        </a>
+
+    </div>
+
+    <hr>
+
+    <h1>Template Sender</h1>
+
+    <!-- ========================= -->
+    <!-- SEND TEMPLATE -->
+    <!-- ========================= -->
+
+    <details open>
+
+        <summary
+            style="
+                font-size:22px;
+                font-weight:bold;
+                cursor:pointer;
+                margin-bottom:20px;
+            "
+        >
+            Send WhatsApp Template
+        </summary>
+
+        <form
+            method="POST"
+            action="/send-template"
+        >
+
+            <!-- CONTACT -->
+
+            <label>
+                Select Contact:
+            </label>
+
+            <br><br>
+
+            <select
+                name="contact_id"
+                required
+            >
+
+                {% for contact in contacts %}
+
+                    <option
+                        value="{{ contact.id }}"
+                    >
+                        {{ contact.name }}
+                        -
+                        {{ contact.phone }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+            <br><br>
+
+            <!-- TEMPLATE -->
+
+            <label>
+                Select Template:
+            </label>
+
+            <br><br>
+
+            <select
+                name="template_id"
+                id="template_select"
+                required
+            >
+
+                <option value="">
+                    Select Template
+                </option>
+
+                {% for template in templates %}
+
+                    <option
+                        value="{{ template.id }}"
+
+                        data-name="{{ template.name }}"
+                        data-category="{{ template.category }}"
+                        data-header-type="{{ template.header_type }}"
+                        data-header-content="{{ template.header_content }}"
+                        data-body="{{ template.body_text }}"
+                    >
+
+                        {{ template.name }}
+                        -
+                        {{ template.category }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+            <br><br>
+
+            <!-- TEMPLATE PREVIEW -->
+
+            <div
+                id="template_preview"
+
+                style="
+                    border:1px solid #ccc;
+                    padding:20px;
+                    display:none;
+                    margin-bottom:20px;
+                "
+            >
+
+                <h2>
+                    Template Preview
+                </h2>
+
+                <p>
+                    <strong>Name:</strong>
+                    <span id="preview_name"></span>
+                </p>
+
+                <p>
+                    <strong>Category:</strong>
+                    <span id="preview_category"></span>
+                </p>
+
+                <p>
+                    <strong>Header Type:</strong>
+                    <span id="preview_header_type"></span>
+                </p>
+
+                <!-- MEDIA AREA -->
+
+                <div id="preview_media"></div>
+
+                <br>
+
+                <p>
+                    <strong>Body:</strong>
+                </p>
+
+                <p id="preview_body"></p>
+
+            </div>
+
+            <!-- SEND -->
+
+            <button type="submit">
+                Send Template
+            </button>
+
+        </form>
+
+    </details>
+
+    <!-- ========================= -->
+    <!-- TEMPLATE PREVIEW SCRIPT -->
+    <!-- ========================= -->
+
+    <script>
+
+        const templateSelect =
+        document.getElementById(
+            "template_select"
+        );
+
+        templateSelect.addEventListener(
+            "change",
+
+            function () {
+
+                const option =
+                this.options[
+                    this.selectedIndex
+                ];
+
+                const name =
+                option.dataset.name;
+
+                const category =
+                option.dataset.category;
+
+                const headerType =
+                option.dataset.headerType;
+
+                const headerContent =
+                option.dataset.headerContent;
+
+                const body =
+                option.dataset.body;
+
+                document.getElementById(
+                    "template_preview"
+                ).style.display = "block";
+
+                document.getElementById(
+                    "preview_name"
+                ).innerText = name;
+
+                document.getElementById(
+                    "preview_category"
+                ).innerText = category;
+
+                document.getElementById(
+                    "preview_header_type"
+                ).innerText = headerType;
+
+                document.getElementById(
+                    "preview_body"
+                ).innerText = body;
+
+                const mediaArea =
+                document.getElementById(
+                    "preview_media"
+                );
+
+                mediaArea.innerHTML = "";
+
+                // TEXT
+
+                if (
+                    headerType === "text"
+                ) {
+
+                    mediaArea.innerHTML = `
+                        <p>
+                            <strong>
+                                Header Text:
+                            </strong>
+                            ${headerContent}
+                        </p>
+                    `;
+                }
+
+                // IMAGE
+
+                else if (
+                    headerType === "image"
+                ) {
+
+                    mediaArea.innerHTML = `
+                        <img
+                            src="/${headerContent}"
+                            width="250"
+                        >
+                    `;
+                }
+
+                // VIDEO
+
+                else if (
+                    headerType === "video"
+                ) {
+
+                    mediaArea.innerHTML = `
+                        <video
+                            width="300"
+                            controls
+                        >
+                            <source
+                                src="/${headerContent}"
+                            >
+                        </video>
+                    `;
+                }
+
+                // PDF
+
+                else if (
+                    headerType === "document"
+                ) {
+
+                    mediaArea.innerHTML = `
+                        <a
+                            href="/${headerContent}"
+                            target="_blank"
+                        >
+                            Open PDF
+                        </a>
+                    `;
+                }
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,227 @@
+/* ====================================
+   CAMPAIGN LAYOUT
+==================================== */
+
+.campaign-layout{
+
+    display:grid;
+
+    grid-template-columns:
+    380px 1fr;
+
+    gap:24px;
+
+    align-items:start;
+}
+
+/* ====================================
+   FORM CARD
+==================================== */
+
+.campaign-form-card{
+
+    background:white;
+
+    border-radius:24px;
+
+    padding:28px;
+
+    box-shadow:
+    0 8px 30px rgba(0,0,0,0.05);
+}
+
+/* ====================================
+   FORM
+==================================== */
+
+.campaign-form{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:22px;
+}
+
+.campaign-form input,
+.campaign-form select{
+
+    height:54px;
+
+    border:1px solid #d1d5db;
+
+    border-radius:14px;
+
+    padding:0 16px;
+
+    font-size:15px;
+
+    outline:none;
+}
+
+.campaign-form input:focus,
+.campaign-form select:focus{
+
+    border-color:#25D366;
+
+    box-shadow:
+    0 0 0 4px rgba(37,211,102,0.15);
+}
+
+/* ====================================
+   BUTTON
+==================================== */
+
+.campaign-btn{
+
+    height:54px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:#25D366;
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:0.2s;
+}
+
+.campaign-btn:hover{
+
+    transform:translateY(-2px);
+}
+
+/* ====================================
+   HISTORY CARD
+==================================== */
+
+.campaign-history-card{
+
+    background:white;
+
+    border-radius:24px;
+
+    padding:28px;
+
+    box-shadow:
+    0 8px 30px rgba(0,0,0,0.05);
+}
+
+/* ====================================
+   HISTORY LIST
+==================================== */
+
+.campaign-history-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+}
+
+/* ====================================
+   HISTORY ITEM
+==================================== */
+
+.campaign-history-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding-bottom:20px;
+
+    border-bottom:1px solid #f3f4f6;
+}
+
+.campaign-history-item h3{
+
+    margin:0;
+
+    font-size:18px;
+}
+
+.campaign-history-item p{
+
+    margin-top:8px;
+
+    color:#6b7280;
+}
+
+/* ====================================
+   CATEGORY
+==================================== */
+
+.campaign-category{
+
+    display:inline-block;
+
+    margin-top:10px;
+
+    background:#ecfdf5;
+
+    color:#065f46;
+
+    padding:6px 12px;
+
+    border-radius:999px;
+
+    font-size:12px;
+
+    font-weight:600;
+}
+
+/* ====================================
+   STATS
+==================================== */
+
+.campaign-stats{
+
+    display:flex;
+
+    gap:24px;
+}
+
+.campaign-stat{
+
+    text-align:center;
+}
+
+.campaign-stat strong{
+
+    display:block;
+
+    font-size:20px;
+
+    color:#111827;
+}
+
+.campaign-stat span{
+
+    color:#6b7280;
+
+    font-size:13px;
+}
+
+/* ====================================
+   EMPTY STATE
+==================================== */
+
+.empty-state{
+
+    padding:40px;
+
+    text-align:center;
+
+    color:#6b7280;
+}

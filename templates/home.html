@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}
+Home
+{% endblock %}
+
+{% block topbar_navigation %}
+
+<a
+    href="/logout"
+    class="logout-link"
+>
+    Logout
+</a>
+
+{% endblock %}
+
+{% block content %}
+
+<div class="simple-home-header">
+
+    <h1>
+        WhatsApp SaaS Home
+    </h1>
+
+    <p>
+        Manage your WhatsApp business platform from one place.
+    </p>
+
+</div>
+
+<div class="quick-actions-grid">
+
+    <!-- CONTACTS -->
+
+    <a
+        href="/contacts"
+        class="quick-card"
+    >
+
+        <div class="quick-icon">👥</div>
+
+        <h2>Contacts</h2>
+
+        <p>
+            Manage customer contacts and consent status.
+        </p>
+
+    </a>
+
+    <!-- TEMPLATES -->
+
+    <a
+        href="/templates"
+        class="quick-card"
+    >
+
+        <div class="quick-icon">📄</div>
+
+        <h2>Templates</h2>
+
+        <p>
+            Create and manage WhatsApp templates.
+        </p>
+
+    </a>
+
+    <!-- CAMPAIGNS -->
+
+    <a
+        href="/campaigns"
+        class="quick-card"
+    >
+
+        <div class="quick-icon">📊</div>
+
+        <h2>Campaigns</h2>
+
+        <p>
+            Launch broadcast campaigns instantly.
+        </p>
+
+    </a>
+
+    <!-- INBOX -->
+
+    <a
+        href="/inbox"
+        class="quick-card"
+    >
+
+        <div class="quick-icon">💬</div>
+
+        <h2>Inbox</h2>
+
+        <p>
+            Manage realtime customer conversations.
+        </p>
+
+    </a>
+
+    <!-- SEND TEMPLATE -->
+
+<a
+    href="/campaigns"
+    class="quick-card"
+>
+
+    <div class="quick-icon">🚀</div>
+
+    <h2>Campaigns</h2>
+
+    <p>
+        Send Bulk message instantly.
+    </p>
+
+</a>
+
+<!-- TEMPLATE LIBRARY -->
+
+<a
+    href="/dashboard"
+    class="quick-card"
+>
+
+    <div class="quick-icon">📈</div>
+
+    <h2>Dashboard</h2>
+
+    <p>
+        Get an overview on your account.
+    </p>
+
+</a>
+
+{% endblock %}

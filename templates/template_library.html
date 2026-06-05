@@ -1,0 +1,373 @@
+{% extends "base.html" %}
+
+{% block title %}
+Template Library
+{% endblock %}
+
+
+
+<!-- TOP NAV -->
+
+{% block topbar_navigation %}
+
+<a
+    href="/templates"
+    class="topbar-back-btn"
+>
+
+    ← Back To Templates
+
+</a>
+
+{% endblock %}
+{% block content %}
+
+<!-- PAGE HEADER -->
+
+<div class="page-header template-page-header">
+
+    <div>
+
+        <h1 class="page-title">
+
+            Template Library
+
+        </h1>
+
+        <p class="page-subtitle">
+
+            Manage all approved WhatsApp templates.
+
+        </p>
+
+    </div>
+
+    <a
+        href="/create-template"
+        class="primary-btn create-template-btn"
+    >
+
+        + Create Template
+
+    </a>
+
+</div>
+
+<!-- TOOLBAR -->
+
+<div class="modern-template-toolbar">
+
+    <!-- SEARCH -->
+
+    <div class="modern-template-search">
+
+        <input
+            type="text"
+            id="templateSearch"
+            placeholder="Search templates..."
+            onkeyup="filterTemplates()"
+        >
+
+    </div>
+
+    <!-- FILTERS -->
+
+    <div class="modern-template-filters">
+
+        <button
+            class="modern-filter-chip active"
+            onclick="filterCategory('all')"
+        >
+
+            All
+
+        </button>
+
+        <button
+            class="modern-filter-chip"
+            onclick="filterCategory('marketing')"
+        >
+
+            Marketing
+
+        </button>
+
+        <button
+            class="modern-filter-chip"
+            onclick="filterCategory('utility')"
+        >
+
+            Utility
+
+        </button>
+
+        <button
+            class="modern-filter-chip"
+            onclick="filterCategory('authentication')"
+        >
+
+            Authentication
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- CATEGORY CARDS -->
+
+<div class="modern-category-grid">
+
+    <div class="modern-category-card marketing-card">
+
+        <div class="category-icon">
+
+            📢
+
+        </div>
+
+        <h3>
+
+            Marketing
+
+        </h3>
+
+        <p>
+
+            Promotions, campaigns and announcements.
+
+        </p>
+
+    </div>
+
+    <div class="modern-category-card utility-card">
+
+        <div class="category-icon">
+
+            🔔
+
+        </div>
+
+        <h3>
+
+            Utility
+
+        </h3>
+
+        <p>
+
+            Notifications, updates and reminders.
+
+        </p>
+
+    </div>
+
+    <div class="modern-category-card auth-card-template">
+
+        <div class="category-icon">
+
+            🔐
+
+        </div>
+
+        <h3>
+
+            Authentication
+
+        </h3>
+
+        <p>
+
+            OTP verification and login security.
+
+        </p>
+
+    </div>
+
+</div>
+
+<!-- TEMPLATE GRID -->
+
+<div class="modern-template-grid">
+
+    {% for template in templates %}
+
+    <div
+        class="modern-template-card"
+        data-category="{{ template.category|lower }}"
+        data-name="{{ template.name|lower }}"
+    >
+
+        <!-- TOP -->
+
+        <div class="template-card-header-modern">
+
+            <div>
+
+                <h3>
+
+                    {{ template.name }}
+
+                </h3>
+
+                <span class="template-badge">
+
+                    {{ template.category }}
+
+                </span>
+
+            </div>
+
+            <span class="template-status-modern">
+
+                {{ template.status }}
+
+            </span>
+
+        </div>
+
+        <!-- BODY -->
+
+        <div class="template-card-body-modern">
+
+            <p>
+
+                {{ template.content }}
+
+            </p>
+
+        </div>
+
+        <!-- ACTIONS -->
+
+        <div class="template-card-actions-modern">
+
+            <a
+                href="/template-sender"
+                class="template-action-btn send-template-btn"
+            >
+
+                Send
+
+            </a>
+
+            <a
+                href="/edit-template/{{ template.id }}"
+                class="template-action-btn customize-template-btn"
+            >
+
+                Customize
+
+            </a>
+
+            <a
+                href="/delete-template/{{ template.id }}"
+                class="template-action-btn delete-template-btn"
+            >
+
+                Delete
+
+            </a>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<!-- EMPTY -->
+
+{% if not templates %}
+
+<div class="modern-empty-state">
+
+    No templates available.
+
+</div>
+
+{% endif %}
+
+<!-- SCRIPT -->
+
+<script>
+
+function filterTemplates(){
+
+    const input = document
+        .getElementById(
+            "templateSearch"
+        )
+        .value
+        .toLowerCase();
+
+    const cards =
+    document.querySelectorAll(
+        ".modern-template-card"
+    );
+
+    cards.forEach(card => {
+
+        const name =
+        card.dataset.name;
+
+        if(name.includes(input)){
+
+            card.style.display = "block";
+
+        }else{
+
+            card.style.display = "none";
+        }
+    });
+}
+
+function filterCategory(category){
+
+    const cards =
+    document.querySelectorAll(
+        ".modern-template-card"
+    );
+
+    const chips =
+    document.querySelectorAll(
+        ".modern-filter-chip"
+    );
+
+    chips.forEach(chip => {
+
+        chip.classList.remove(
+            "active"
+        );
+    });
+
+    event.target.classList.add(
+        "active"
+    );
+
+    cards.forEach(card => {
+
+        const cardCategory =
+        card.dataset.category;
+
+        if(
+
+            category === "all" ||
+
+            cardCategory === category
+
+        ){
+
+            card.style.display = "block";
+
+        }else{
+
+            card.style.display = "none";
+        }
+    });
+}
+
+</script>
+
+{% endblock %}

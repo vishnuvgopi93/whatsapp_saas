@@ -1,0 +1,92 @@
+<!-- templates/templates.html -->
+
+{% extends "base.html" %}
+
+{% block title %}
+Templates
+{% endblock %}
+
+{% block topbar_navigation %}
+
+<a
+    href="/"
+    class="topbar-back-btn"
+>
+
+    ← Back To Home
+
+</a>
+
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <div>
+
+        <h1 class="page-title">
+            Template Management
+        </h1>
+
+        <p class="page-subtitle">
+            Manage, create and send WhatsApp templates.
+        </p>
+
+    </div>
+
+</div>
+
+<div class="card-grid">
+
+    <!-- TEMPLATE LIBRARY -->
+
+    <div class="card">
+
+        <h2>
+            Template Library
+        </h2>
+
+        <p>
+            View, customize, preview and manage
+            all WhatsApp templates.
+        </p>
+
+        <br>
+
+        <a
+            href="/template-library"
+            class="primary-btn"
+        >
+            Open Library
+        </a>
+
+    </div>
+
+    <!-- TEMPLATE SENDER -->
+
+    <div class="card">
+
+        <h2>
+            Template Sender
+        </h2>
+
+        <p>
+            Send approved templates
+            directly to contacts.
+        </p>
+
+        <br>
+
+        <a
+            href="/template-sender"
+            class="primary-btn"
+        >
+            Open Sender
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

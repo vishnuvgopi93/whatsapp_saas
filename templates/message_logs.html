@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}
+Message Logs
+{% endblock %}
+
+{% block content %}
+
+<!-- HEADER -->
+
+<div class="page-header">
+
+    <div>
+
+        <h1 class="page-title">
+
+            Message Logs
+
+        </h1>
+
+        <p class="page-subtitle">
+
+            Track sent WhatsApp messages
+            and delivery status.
+
+        </p>
+
+    </div>
+
+</div>
+
+<!-- LOGS -->
+
+<div class="logs-grid">
+
+    {% for log in logs %}
+
+        <div class="log-card">
+
+            <div class="log-top">
+
+                <h3>
+
+                    {{ log.phone }}
+
+                </h3>
+
+                <span class="log-status">
+
+                    {{ log.status }}
+
+                </span>
+
+            </div>
+
+            <div class="log-body">
+
+                <p>
+
+                    <strong>
+                        Template:
+                    </strong>
+
+                    {{ log.template_name }}
+
+                </p>
+
+                <p>
+
+                    <strong>
+                        Sent At:
+                    </strong>
+
+                    {{ log.created_at }}
+
+                </p>
+
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

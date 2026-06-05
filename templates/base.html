@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+
+        {% block title %}
+            WhatsApp SaaS
+        {% endblock %}
+
+    </title>
+
+    <!-- BASE CSS -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/base.css') }}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/layout.css') }}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/components.css') }}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/utilities.css') }}"
+    >
+
+    <!-- PAGE CSS -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/pages/auth.css') }}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/pages/dashboard.css') }}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/pages/templates.css') }}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/pages/sender.css') }}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/pages/contacts.css') }}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/pages/campaigns.css') }}"
+    >
+
+    <!-- RESPONSIVE -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/responsive.css') }}"
+    >
+
+    <!-- GOOGLE FONT -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+</head>
+
+<body>
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div class="welcome-text">
+
+            {% block topbar_navigation %}
+
+            <a
+                href="/"
+                class="topbar-back-btn"
+            >
+
+                ← Back To Home
+
+            </a>
+
+            {% endblock %}
+
+        </div>
+
+        <div class="topbar-right">
+
+            <div class="status-badge">
+
+                WhatsApp Connected
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- PAGE CONTENT -->
+
+    <main class="main-content no-sidebar">
+
+        <div class="page-content">
+
+            <!-- FLASH -->
+
+            {% include "partials/flash_messages.html" %}
+
+            <!-- CONTENT -->
+
+            {% block content %}
+            {% endblock %}
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

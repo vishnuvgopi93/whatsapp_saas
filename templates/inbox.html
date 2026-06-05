@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title> WB Inbox</title>
+
+</head>
+
+<body
+    style="
+        margin:0;
+        font-family:Arial;
+        overflow:hidden;
+    "
+>
+
+<div
+    style="
+        display:flex;
+        height:100vh;
+    "
+>
+
+    <!-- ========================= -->
+    <!-- SIDEBAR -->
+    <!-- ========================= -->
+
+    <div
+        style="
+            width:25%;
+            border-right:1px solid #ccc;
+            display:flex;
+            flex-direction:column;
+            overflow:hidden;
+        "
+    >
+
+        <!-- HEADER -->
+
+        <div
+            style="
+                padding:10px;
+                border-bottom:1px solid #ccc;
+                background:white;
+            "
+        >
+
+            <a
+                href="/"
+                style="
+                    background:#007bff;
+                    color:white;
+                    text-decoration:none;
+                    padding:6px 10px;
+                    border-radius:5px;
+                    font-size:12px;
+                    display:inline-block;
+                    margin-bottom:10px;
+                "
+            >
+                Back
+            </a>
+
+            <h2
+                style="
+                    margin:0;
+                    font-size:20px;
+                "
+            >
+                Conversations
+            </h2>
+
+        </div>
+
+        <!-- SEARCH -->
+
+        <div
+            style="
+                padding:10px;
+                border-bottom:1px solid #eee;
+                background:white;
+            "
+        >
+
+            <input
+                type="text"
+                id="conversationSearch"
+                placeholder="Search conversations..."
+                onkeyup="filterConversations()"
+                style="
+                    width:100%;
+                    padding:10px;
+                    border-radius:8px;
+                    border:1px solid #ccc;
+                    box-sizing:border-box;
+                "
+            >
+
+        </div>
+
+        <!-- CONVERSATIONS -->
+
+        <div
+            id="conversationList"
+
+            style="
+                flex:1;
+                overflow-y:auto;
+                overflow-x:hidden;
+            "
+        >
+
+            {% for convo in conversations %}
+
+                <a
+                    href="/inbox?phone={{ convo.sender_phone }}"
+                    style="
+                        text-decoration:none;
+                        color:black;
+                    "
+                >
+
+                    <div
+                        class="conversation-card"
+
+                        data-phone="{{ convo.sender_phone }}"
+
+                        data-name="
+                        {% if convo.contact_name %}
+                            {{ convo.contact_name }}
+                        {% else %}
+                            {{ convo.sender_phone }}
+                        {% endif %}
+                        "
+
+                        style="
+                            padding:15px;
+                            border-bottom:1px solid #eee;
+                            cursor:pointer;
+                        "
+                    >
+
+                        <h3
+                            style="
+                                margin:0;
+                                font-size:16px;
+                            "
+                        >
+
+                            {% if convo.contact_name %}
+
+                                {{ convo.contact_name }}
+
+                            {% else %}
+
+                                {{ convo.sender_phone }}
+
+                            {% endif %}
+
+                            {% set unread =
+                                get_unread_count(
+                                    convo.sender_phone,
+                                    session["user_id"]
+                                )
+                            %}
+
+                            {% if unread > 0 %}
+
+                                <span
+                                    style="
+                                        background:red;
+                                        color:white;
+                                        border-radius:50%;
+                                        padding:4px 8px;
+                                        font-size:12px;
+                                        margin-left:8px;
+                                    "
+                                >
+                                    {{ unread }}
+                                </span>
+
+                            {% endif %}
+
+                        </h3>
+
+                        <small
+                            style="
+                                color:gray;
+                            "
+                        >
+
+                            {{ convo.sender_phone }}
+
+                        </small>
+
+                        <p
+                            style="
+                                margin-top:8px;
+                                color:gray;
+                                font-size:14px;
+                            "
+                        >
+                            {{ convo.last_message }}
+                        </p>
+
+                    </div>
+
+                </a>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- RIGHT SIDE -->
+    <!-- ========================= -->
+
+    <div
+        style="
+            width:75%;
+            display:flex;
+            height:100vh;
+        "
+    >
+
+        <!-- CHAT AREA -->
+
+        <div
+            style="
+                width:70%;
+                display:flex;
+                flex-direction:column;
+                border-right:1px solid #ccc;
+                overflow:hidden;
+            "
+        >
+
+            {% if active_phone %}
+
+                <!-- CHAT HEADER -->
+
+                <div
+                    style="
+                        padding:15px;
+                        border-bottom:1px solid #ccc;
+                        font-weight:bold;
+                        background:#f8f8f8;
+                    "
+                >
+
+                    {{ active_phone }}
+
+                </div>
+
+                <!-- CHAT MESSAGES -->
+
+                <div
+                    id="chatMessages"
+                    style="
+                        flex:1;
+                        padding:20px;
+                        overflow-y:auto;
+                        overflow-x:hidden;
+                        background:#fafafa;
+                    "
+                >
+
+                    {% for message in messages %}
+
+                        <div
+                            style="
+                                margin-bottom:15px;
+                            "
+                        >
+
+                            {% if "Agent:" in message.message_text %}
+
+                                <!-- AGENT -->
+
+                                <div
+                                    style="
+                                        text-align:right;
+                                    "
+                                >
+
+                                    <div
+                                        style="
+                                            background:#d9fdd3;
+                                            padding:12px;
+                                            border-radius:10px;
+                                            display:inline-block;
+                                            max-width:70%;
+                                        "
+                                    >
+
+                                        {{ message.message_text }}
+
+                                        <br><br>
+
+                                        <small
+                                            style="
+                                                font-size:11px;
+                                                color:gray;
+                                            "
+                                        >
+
+                                            {% if message.message_status == "sent" %}
+
+                                                ✓
+
+                                            {% elif message.message_status == "delivered" %}
+
+                                                ✓✓
+
+                                            {% elif message.message_status == "read" %}
+
+                                                <span
+                                                    style="
+                                                        color:#53bdeb;
+                                                    "
+                                                >
+                                                    ✓✓
+                                                </span>
+
+                                            {% elif message.message_status == "failed" %}
+
+                                                <span
+                                                    style="
+                                                        color:red;
+                                                        font-weight:bold;
+                                                    "
+                                                >
+                                                    ⚠
+                                                </span>
+
+                                            {% endif %}
+
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            {% else %}
+
+                                <!-- CUSTOMER -->
+
+                                <div
+                                    style="
+                                        text-align:left;
+                                    "
+                                >
+
+                                    <div
+                                        style="
+                                            background:#f1f1f1;
+                                            padding:12px;
+                                            border-radius:10px;
+                                            display:inline-block;
+                                            max-width:70%;
+                                        "
+                                    >
+
+                                        {{ message.message_text }}
+
+                                    </div>
+
+                                </div>
+
+                            {% endif %}
+
+                            <br>
+
+                            <small
+                                style="
+                                    color:gray;
+                                    font-size:12px;
+                                "
+                            >
+
+                                {{ message.created_at }}
+
+                            </small>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <!-- SEND BOX -->
+
+                <div
+                    style="
+                        padding:15px;
+                        border-top:1px solid #ccc;
+                        background:white;
+                    "
+                >
+
+                    <form
+                        method="POST"
+                        action="/send-chat-reply"
+                    >
+
+                        <input
+                            type="hidden"
+                            name="sender_phone"
+                            value="{{ active_phone }}"
+                        >
+
+                        <textarea
+                            name="message"
+                            rows="2"
+                            style="
+                                width:100%;
+                                padding:10px;
+                                border-radius:8px;
+                                border:1px solid #ccc;
+                                resize:none;
+                                box-sizing:border-box;
+                            "
+                            placeholder="Type message..."
+                            required
+                        ></textarea>
+
+                        <br><br>
+
+                        <button
+                            type="submit"
+                            style="
+                                background:#28a745;
+                                color:white;
+                                border:none;
+                                padding:10px 18px;
+                                border-radius:6px;
+                                cursor:pointer;
+                            "
+                        >
+
+                            Send Reply
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            {% else %}
+
+                <div
+                    style="
+                        display:flex;
+                        justify-content:center;
+                        align-items:center;
+                        height:100%;
+                        color:gray;
+                        font-size:22px;
+                        flex:1;
+                    "
+                >
+
+                    Select a conversation
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <!-- CUSTOMER PROFILE -->
+
+        <div
+            style="
+                width:30%;
+                padding:20px;
+                background:#fafafa;
+                overflow-y:auto;
+                overflow-x:hidden;
+            "
+        >
+
+            {% if contact %}
+
+                <h2>
+
+                    {{ contact.name }}
+
+                </h2>
+
+                <hr>
+
+                <p>
+
+                    <strong>
+                        Phone:
+                    </strong>
+
+                    <br>
+
+                    {{ contact.phone }}
+
+                </p>
+
+                <p>
+
+                    <strong>
+                        Consent:
+                    </strong>
+
+                    <br>
+
+                    {{ contact.consent_status }}
+
+                </p>
+
+                <p>
+
+                    <strong>
+                        Source:
+                    </strong>
+
+                    <br>
+
+                    {{ contact.source }}
+
+                </p>
+
+                <p>
+
+                    <strong>
+                        Last Reply:
+                    </strong>
+
+                    <br>
+
+                    {{ contact.last_reply_time }}
+
+                </p>
+
+            {% elif active_phone %}
+
+                <h2>
+
+                    Unknown Contact
+
+                </h2>
+
+                <hr>
+
+                <p>
+
+                    {{ active_phone }}
+
+                </p>
+
+            {% else %}
+
+                <p
+                    style="
+                        color:gray;
+                    "
+                >
+
+                    Select a conversation
+
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ========================= -->
+<!-- JAVASCRIPT -->
+<!-- ========================= -->
+
+<script>
+
+const activePhone =
+    "{{ active_phone if active_phone else '' }}"
+
+async function refreshChat(){
+
+    if(!activePhone){
+
+        return
+    }
+
+    try{
+
+        const response = await fetch(
+            "/get-chat-messages/" + activePhone
+        )
+
+        const messages = await response.json()
+
+        let chatHTML = ""
+
+        messages.forEach(msg => {
+
+            const isAgent =
+                msg.message_text.includes(
+                    "Agent:"
+                )
+
+            chatHTML += `
+
+                <div
+                    style="
+                        margin-bottom:15px;
+                    "
+                >
+
+                    <div
+                        style="
+                            text-align:${
+                                isAgent
+                                ? "right"
+                                : "left"
+                            };
+                        "
+                    >
+
+                        <div
+                            style="
+                                background:${
+                                    isAgent
+                                    ? "#d9fdd3"
+                                    : "#f1f1f1"
+                                };
+
+                                padding:12px;
+
+                                border-radius:10px;
+
+                                display:inline-block;
+
+                                max-width:70%;
+                            "
+                        >
+
+                            ${msg.message_text}
+
+                            ${
+                                isAgent
+
+                                ?
+
+                                `<br><br>
+
+                                <small
+                                    style="
+                                        font-size:11px;
+                                        color:gray;
+                                    "
+                                >
+
+                                        ${
+                                            String(
+                                                msg.message_status
+                                            ).toLowerCase() === "sent"
+
+                                            ? "✓"
+
+                                            : String(
+                                                msg.message_status
+                                            ).toLowerCase() === "delivered"
+
+                                            ? "✓✓"
+
+                                            : String(
+                                                msg.message_status
+                                            ).toLowerCase() === "read"
+
+                                            ? '<span style="color:#53bdeb;">✓✓</span>'
+
+                                            : String(
+                                                msg.message_status
+                                            ).toLowerCase() === "failed"
+
+                                            ? '<span style="color:red;font-weight:bold;">⚠</span>'
+
+                                            : "✓"
+                                        } 
+
+                                </small>`
+
+                                :
+
+                                ""
+                            }
+
+                        </div>
+
+                    </div>
+
+                    <br>
+
+                    <small
+                        style="
+                            color:gray;
+                            font-size:12px;
+                        "
+                    >
+
+                        ${msg.created_at}
+
+                    </small>
+
+                </div>
+            `
+        })
+
+        const chatBox = document.getElementById(
+            "chatMessages"
+        )
+
+        if(chatBox){
+
+            chatBox.innerHTML = chatHTML
+        }
+
+    }
+
+    catch(error){
+
+        console.log(error)
+    }
+}
+
+setInterval(
+    refreshChat,
+    5000
+)
+
+function filterConversations(){
+
+    let input = document.getElementById(
+        "conversationSearch"
+    )
+
+    let filter =
+        input.value.toLowerCase()
+
+    let cards =
+        document.querySelectorAll(
+            ".conversation-card"
+        )
+
+    cards.forEach(card => {
+
+        let phone =
+            card.dataset.phone
+            .toLowerCase()
+
+        let name =
+            card.dataset.name
+            .toLowerCase()
+
+        if(
+
+            phone.includes(filter)
+
+            ||
+
+            name.includes(filter)
+        ){
+
+            card.style.display =
+                "block"
+        }
+
+        else{
+
+            card.style.display =
+                "none"
+        }
+
+    })
+}
+
+</script>
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+
+<script>
+
+const socket = io()
+
+socket.on(
+
+    "new_message",
+
+    function(data){
+
+        // =========================
+        // REFRESH ACTIVE CHAT
+        // =========================
+
+        if(
+
+            activePhone
+            === data.phone
+        ){
+
+            refreshChat()
+        }
+
+        // =========================
+        // REFRESH SIDEBAR
+        // =========================
+
+        refreshConversationList()
+    }
+)
+async function refreshConversationList(){
+
+    try{
+
+        const response = await fetch(
+            "/get-conversations"
+        )
+
+        const conversations =
+            await response.json()
+
+        let html = ""
+
+        conversations.forEach(convo => {
+
+            html += `
+
+                <a
+                    href="/inbox?phone=${convo.phone}"
+                    style="
+                        text-decoration:none;
+                        color:black;
+                    "
+                >
+
+                    <div
+                        style="
+                            padding:15px;
+                            border-bottom:1px solid #eee;
+                            cursor:pointer;
+                        "
+                    >
+
+                        <h3
+                            style="
+                                margin:0;
+                                font-size:16px;
+                            "
+                        >
+
+                            ${
+                                convo.name
+                                ? convo.name
+                                : convo.phone
+                            }
+
+                            ${
+                                convo.unread > 0
+
+                                ?
+
+                                `<span
+                                    style="
+                                        background:red;
+                                        color:white;
+                                        border-radius:50%;
+                                        padding:4px 8px;
+                                        font-size:12px;
+                                        margin-left:8px;
+                                    "
+                                >
+                                    ${convo.unread}
+                                </span>`
+
+                                :
+
+                                ""
+                            }
+
+                        </h3>
+
+                        <small
+                            style="
+                                color:gray;
+                            "
+                        >
+
+                            ${convo.phone}
+
+                        </small>
+
+                        <p
+                            style="
+                                margin-top:8px;
+                                color:gray;
+                                font-size:14px;
+                            "
+                        >
+
+                            ${convo.last_message}
+
+                        </p>
+
+                    </div>
+
+                </a>
+            `
+        })
+
+        document.getElementById(
+            "conversationList"
+        ).innerHTML = html
+    }
+
+    catch(error){
+
+        console.log(error)
+    }
+}
+</script>
+</body>
+
+</html>

@@ -1,0 +1,422 @@
+{% extends "base.html" %}
+
+{% block title %}
+Template Sender
+{% endblock %}
+
+{% block topbar_navigation %}
+
+<a
+    href="/templates"
+    class="topbar-back-btn"
+>
+    ← Back To Templates
+</a>
+
+{% endblock %}
+
+{% block content %}
+
+<!-- HEADER -->
+
+<div class="page-header">
+
+    <div>
+
+        <h1 class="page-title">
+            Template Sender
+        </h1>
+
+        <p class="page-subtitle">
+            Send approved WhatsApp templates instantly.
+        </p>
+
+    </div>
+
+</div>
+
+<!-- MAIN LAYOUT -->
+
+<div class="modern-sender-layout">
+
+    <!-- LEFT CARD -->
+
+    <div class="modern-sender-card">
+
+        <div class="sender-top">
+
+            <div>
+
+                <h2>
+                    Send Template
+                </h2>
+
+                <p>
+                    Select template and recipient.
+                </p>
+
+            </div>
+
+            <div class="sender-icon">
+                📤
+            </div>
+
+        </div>
+
+        <!-- FORM -->
+
+        <form
+            method="POST"
+            action="/send-template"
+            class="sender-form"
+        >
+
+            <!-- TEMPLATE -->
+
+            <div class="form-group">
+
+                <label>
+                    Select Template
+                </label>
+
+                <select
+                    id="templateSelect"
+                    name="template_id"
+                    required
+                >
+
+                    {% for template in templates %}
+
+                        <option
+                            value="{{ template.id }}"
+
+                            data-content="{{ template.body_text }}"
+
+                            data-header-type="{{ template.header_type }}"
+
+                            data-header-content="{{ template.header_content }}"
+                        >
+
+                            {{ template.name }}
+                            -
+                            {{ template.category }}
+
+                        </option>
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <!-- CONTACT -->
+
+            <div class="form-group">
+
+                <label>
+                    Select Contact
+                </label>
+
+                <select
+                    id="contactSelect"
+
+                    name="contact_id"
+                    
+                >
+
+                    {% for contact in contacts %}
+
+                    <option
+                        value="{{ contact.id }}"
+                        data-name="{{ contact.name }}"
+                        data-phone="{{ contact.phone }}"
+                    >
+
+                        {{ contact.name }}
+                        -
+                        {{ contact.phone }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <!-- BUTTON -->
+
+            <button
+                type="submit"
+                class="primary-btn sender-submit-btn"
+            >
+
+                Send WhatsApp Template
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- RIGHT PREVIEW -->
+
+    <div class="modern-preview-panel">
+
+        <div class="preview-top">
+
+            <div class="preview-avatar">
+                W
+            </div>
+
+            <div>
+
+                <h3>
+                    WhatsApp Preview
+                </h3>
+
+                <p>
+                    Live template preview
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- PHONE -->
+
+        <div class="modern-phone">
+
+            <div class="phone-topbar">
+
+                <div class="phone-user">
+                    WhatsApp Chat
+                </div>
+
+            </div>
+
+            <div class="phone-chat">
+
+                <div class="chat-bubble">
+
+                    <div class="chat-message">
+
+                        <div id="previewHeader"></div>
+
+                        <div id="previewMessage">
+
+                        Loading preview...
+
+                    </div>
+
+                </div>
+                    
+                    <div class="chat-time">
+                        10:45 PM
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+
+function updatePreview() {
+
+    const select =
+    document.getElementById(
+        "templateSelect"
+    );
+
+    const selectedOption =
+    select.options[
+        select.selectedIndex
+    ];
+
+    const previewMessage =
+    document.getElementById(
+        "previewMessage"
+    );
+
+    const previewHeader =
+    document.getElementById(
+        "previewHeader"
+    );
+
+    // BODY
+
+    const content =
+    selectedOption.getAttribute(
+        "data-content"
+    );
+
+        let renderedContent =
+
+        content ||
+
+        "No preview available";
+    // CONTACT DATA
+
+    const contactSelect =
+    document.getElementById(
+        "contactSelect"
+    );
+
+    const selectedContact =
+    contactSelect.options[
+        contactSelect.selectedIndex
+    ];
+
+    const contactName =
+    selectedContact.getAttribute(
+        "data-name"
+    );
+
+    const contactPhone =
+    selectedContact.getAttribute(
+        "data-phone"
+    );
+    
+    // VARIABLE REPLACEMENTS
+
+    renderedContent = renderedContent.replace(
+        /\{\{1\}\}/g,
+        contactName
+    );
+
+    renderedContent = renderedContent.replace(
+        /\{\{2\}\}/g,
+        "ORD-1002"
+    );
+
+    renderedContent = renderedContent.replace(
+        /\{\{3\}\}/g,
+        "654321"
+    );
+
+    renderedContent = renderedContent.replace(
+        /\{\{date\}\}/g,
+        "12 May 2026"
+    );
+
+    previewMessage.innerText =
+        renderedContent;
+
+    // RESET HEADER
+
+    previewHeader.innerHTML = "";
+
+    // HEADER DATA
+
+    const headerType =
+    selectedOption.getAttribute(
+        "data-header-type"
+    );
+
+    const headerContent =
+    selectedOption.getAttribute(
+        "data-header-content"
+    );
+    
+
+    // TEXT HEADER
+
+    if(
+        headerType === "text"
+    ){
+
+        previewHeader.innerHTML =
+
+            `<div class="preview-text-header">
+
+                ${headerContent}
+
+            </div>`;
+    }
+
+    // IMAGE HEADER
+
+    else if(
+        headerType === "image"
+    ){
+
+        previewHeader.innerHTML =
+
+            `<img
+                src="${headerContent.replace(/\\\\/g, '/')}"
+                class="preview-image"
+            >`;
+    }
+
+    // VIDEO HEADER
+
+    else if(
+        headerType === "video"
+    ){
+
+        previewHeader.innerHTML =
+
+            `<video
+                controls
+                class="preview-video"
+            >
+
+                    <source
+                        src="${headerContent.replace(/\\\\/g, '/')}"
+                    >
+
+            </video>`;
+    }
+
+    // DOCUMENT HEADER
+
+    else if(
+        headerType === "document"
+    ){
+
+        previewHeader.innerHTML =
+
+            `<div class="preview-document">
+
+                📄 ${headerContent}
+
+            </div>`;
+    }
+}
+
+document.addEventListener(
+
+    "DOMContentLoaded",
+
+    function(){
+
+        updatePreview();
+
+        document
+        .getElementById(
+            "templateSelect"
+        )
+        .addEventListener(
+            "change",
+            updatePreview
+        );
+                document
+        .getElementById(
+            "contactSelect"
+        )
+        .addEventListener(
+            "change",
+            updatePreview
+        );
+    }
+);
+
+</script>
+
+{% endblock %}

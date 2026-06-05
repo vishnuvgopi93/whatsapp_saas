@@ -1,0 +1,293 @@
+/* ====================================
+   LARGE TABLETS
+==================================== */
+
+@media(max-width:1200px){
+
+    /* CREATE TEMPLATE */
+
+    .create-template-layout{
+
+        grid-template-columns:1fr;
+    }
+
+    .template-preview-panel{
+
+        position:relative;
+
+        top:0;
+    }
+
+    /* SENDER */
+
+    .modern-sender-layout{
+
+        grid-template-columns:1fr;
+    }
+}
+
+/* ====================================
+   TABLETS
+==================================== */
+
+@media(max-width:1100px){
+
+    /* AUTH */
+
+    .auth-right-panel{
+
+        padding:30px;
+    }
+
+    .auth-card{
+
+        max-width:100%;
+    }
+
+    /* PAGE */
+
+    .page-title{
+
+        font-size:44px;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar{
+
+        width:220px;
+    }
+}
+
+/* ====================================
+   MEDIUM DEVICES
+==================================== */
+
+@media(max-width:1000px){
+
+    /* CAMPAIGNS */
+
+    .campaign-layout{
+
+        grid-template-columns:1fr;
+    }
+
+    /* TEMPLATE */
+
+    .modern-template-toolbar{
+
+        flex-direction:column;
+
+        align-items:stretch;
+    }
+
+    .modern-template-search input{
+
+        max-width:100%;
+    }
+}
+
+/* ====================================
+   MOBILE
+==================================== */
+
+@media(max-width:768px){
+
+    /* LAYOUT */
+
+    .app-layout{
+
+        flex-direction:column;
+    }
+
+    .sidebar{
+
+        width:100%;
+
+        border-radius:0;
+    }
+
+    .main-content{
+
+        width:100%;
+    }
+
+    .page-content{
+
+        padding:24px;
+    }
+
+    /* TOPBAR */
+
+    .topbar{
+
+        padding:0 20px;
+
+        height:auto;
+
+        min-height:80px;
+
+        flex-wrap:wrap;
+
+        gap:12px;
+    }
+
+    /* PAGE TITLE */
+
+    .page-title{
+
+        font-size:36px;
+    }
+
+    .page-subtitle{
+
+        font-size:18px;
+    }
+
+    /* AUTH */
+
+    .modern-auth-hero h1{
+
+        font-size:42px;
+    }
+
+    .modern-auth-card{
+
+        padding:35px;
+    }
+
+    /* TEMPLATE */
+
+    .modern-template-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    .modern-category-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    .template-card-actions-modern{
+
+        grid-template-columns:1fr;
+    }
+
+    /* CREATE TEMPLATE */
+
+    .create-template-card,
+    .template-preview-panel{
+
+        padding:24px;
+    }
+
+    .create-card-top{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:20px;
+    }
+
+    .create-card-top h2{
+
+        font-size:28px;
+    }
+
+    /* DASHBOARD */
+
+    .dashboard-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    .stats-grid{
+
+        grid-template-columns:1fr;
+    }
+
+    /* CONTACTS */
+
+    .contacts-table-card{
+
+        overflow-x:auto;
+    }
+
+    .contacts-table{
+
+        min-width:700px;
+    }
+
+    .top-actions{
+
+        flex-direction:column;
+
+        align-items:stretch;
+    }
+
+    /* HERO */
+
+    .simple-home-header h1{
+
+        font-size:38px;
+    }
+
+    .hero-title{
+
+        font-size:34px;
+    }
+
+    /* PHONE */
+
+    .modern-phone{
+
+        min-height:500px;
+    }
+}
+
+/* ====================================
+   SMALL MOBILE
+==================================== */
+
+@media(max-width:480px){
+
+    .page-content{
+
+        padding:18px;
+    }
+
+    .modern-auth-card{
+
+        padding:24px;
+    }
+
+    .modern-template-card{
+
+        padding:22px;
+    }
+
+    .modern-sender-card{
+
+        padding:24px;
+    }
+
+    .preview-top{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+    }
+
+    .campaign-stats{
+
+        flex-direction:column;
+
+        gap:14px;
+    }
+
+    .hero-mini-stats{
+
+        flex-direction:column;
+    }
+}

@@ -1,0 +1,911 @@
+{% extends "base.html" %}
+
+{% block title %}
+Create Template
+{% endblock %}
+
+{% block content %}
+
+<style>
+
+.template-builder-page{
+
+    display:flex;
+
+    gap:30px;
+
+    align-items:flex-start;
+
+    padding:30px;
+}
+
+.template-builder-left{
+
+    flex:1;
+}
+
+.template-builder-right{
+
+    width:380px;
+
+    position:sticky;
+
+    top:20px;
+}
+
+.builder-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    box-shadow:0 4px 20px rgba(0,0,0,0.06);
+}
+
+.builder-header h1{
+
+    margin:0;
+
+    font-size:32px;
+}
+
+.builder-header p{
+
+    color:#777;
+
+    margin-top:8px;
+}
+
+.form-group{
+
+    margin-top:22px;
+}
+
+.form-group label{
+
+    display:block;
+
+    margin-bottom:10px;
+
+    font-weight:600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+
+    width:100%;
+
+    padding:14px;
+
+    border:1px solid #ddd;
+
+    border-radius:12px;
+
+    font-size:15px;
+
+    box-sizing:border-box;
+}
+
+.form-group textarea{
+
+    min-height:180px;
+
+    resize:vertical;
+}
+
+.variables-box{
+
+    margin-top:25px;
+
+    border:1px solid #eee;
+
+    border-radius:18px;
+
+    padding:20px;
+
+    background:#fafafa;
+}
+
+.variables-header h4{
+
+    margin:0;
+}
+
+.variables-header p{
+
+    color:#777;
+
+    margin-top:6px;
+
+    font-size:14px;
+}
+
+.variable-list{
+
+    margin-top:18px;
+
+    display:grid;
+
+    gap:12px;
+}
+
+.variable-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:14px;
+
+    border-radius:12px;
+
+    background:white;
+
+    border:1px solid #eee;
+
+    cursor:pointer;
+
+    transition:0.2s;
+}
+
+.variable-item:hover{
+
+    transform:translateY(-2px);
+
+    background:#f7f7f7;
+}
+
+.variable-code{
+
+    font-family:monospace;
+
+    font-weight:700;
+
+    color:#0f9d58;
+}
+
+.variable-content{
+
+    color:#666;
+
+    font-size:14px;
+}
+
+.save-btn{
+
+    width:100%;
+
+    margin-top:25px;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:#16a34a;
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:700;
+
+    cursor:pointer;
+}
+
+.preview-phone{
+
+    background:#111827;
+
+    border-radius:30px;
+
+    padding:18px;
+
+    min-height:720px;
+}
+
+.preview-screen{
+
+    background:#e5ddd5;
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+    min-height:680px;
+}
+
+.preview-topbar{
+
+    background:#075e54;
+
+    color:white;
+
+    padding:16px;
+
+    font-weight:700;
+}
+
+.preview-chat{
+
+    padding:20px;
+}
+
+.preview-message{
+
+    background:#dcf8c6;
+
+    padding:14px;
+
+    border-radius:14px;
+
+    max-width:260px;
+
+    white-space:pre-wrap;
+
+    word-break:break-word;
+
+    font-size:15px;
+}
+
+.preview-text-header{
+
+    font-weight:700;
+
+    margin-bottom:12px;
+}
+
+.preview-image{
+
+    width:100%;
+
+    border-radius:12px;
+
+    margin-bottom:12px;
+}
+
+.preview-video{
+
+    width:100%;
+
+    border-radius:12px;
+
+    margin-bottom:12px;
+}
+
+.preview-document{
+
+    background:white;
+
+    padding:14px;
+
+    border-radius:12px;
+
+    margin-bottom:12px;
+}
+
+@media(max-width:1100px){
+
+    .template-builder-page{
+
+        flex-direction:column;
+    }
+
+    .template-builder-right{
+
+        width:100%;
+
+        position:relative;
+    }
+}
+
+</style>
+
+<div class="template-builder-page">
+
+    <!-- LEFT -->
+
+    <div class="template-builder-left">
+
+        <div class="builder-card">
+
+            <div class="builder-header">
+
+                <h1>
+                    Create Template
+                </h1>
+
+                <p>
+                    Build reusable WhatsApp templates.
+                </p>
+
+            </div>
+
+            <form
+                method="POST"
+                action="/add-template"
+                enctype="multipart/form-data"
+            >
+
+                <!-- NAME -->
+
+                <div class="form-group">
+
+                    <label>
+                        Template Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="name"
+                        required
+                    >
+
+                </div>
+
+                <!-- CATEGORY -->
+
+                <div class="form-group">
+
+                    <label>
+                        Template Category
+                    </label>
+
+                    <select
+                        name="category"
+                    >
+
+                        <option value="MARKETING">
+                            Marketing
+                        </option>
+
+                        <option value="UTILITY">
+                            Utility
+                        </option>
+
+                        <option value="AUTHENTICATION">
+                            Authentication
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- HEADER TYPE -->
+
+                <div class="form-group">
+
+                    <label>
+                        Header Type
+                    </label>
+
+                    <select
+                        name="header_type"
+                        id="headerType"
+                        onchange="toggleHeaderFields()"
+                    >
+
+                        <option value="none">
+                            None
+                        </option>
+
+                        <option value="text">
+                            Text
+                        </option>
+
+                        <option value="image">
+                            Image
+                        </option>
+
+                        <option value="video">
+                            Video
+                        </option>
+
+                        <option value="document">
+                            Document
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- TEXT HEADER -->
+
+                <div
+                    class="form-group"
+                    id="textHeaderGroup"
+                    style="display:none;"
+                >
+
+                    <label>
+                        Header Text
+                    </label>
+
+                    <input
+                        type="text"
+                        name="header_text"
+                        onkeyup="updatePreview()"
+                    >
+
+                </div>
+
+                <!-- FILE HEADER -->
+
+                <div
+                    class="form-group"
+                    id="fileHeaderGroup"
+                    style="display:none;"
+                >
+
+                    <label>
+                        Upload File
+                    </label>
+
+                    <input
+                        type="file"
+                        name="header_file"
+                        id="headerFile"
+                        onchange="updateHeaderPreview()"
+                    >
+
+                </div>
+
+                <!-- BODY -->
+
+                <div class="form-group">
+
+                    <label>
+                        Template Body
+                    </label>
+                    <textarea
+                        name="body_text"
+                        id="body_text"
+                        onkeyup="updatePreview()"
+                    ></textarea>
+                </div>
+
+                    <!-- VARIABLES SECTION -->
+
+                    <div class="variables-section">
+
+                        <h3>
+                            Variables
+                        </h3>
+
+                        <p class="variables-subtitle">
+                            Insert dynamic variables into your template
+                        </p>
+
+                        <!-- SUGGESTED VARIABLES -->
+
+                        <div class="suggested-variables">
+
+                            <button
+                                type="button"
+                                onclick="insertVariable('name')"
+                                class="variable-chip"
+                            >
+                                + name
+                            </button>
+
+                            <button
+                                type="button"
+                                onclick="insertVariable('email')"
+                                class="variable-chip"
+                            >
+                                + email
+                            </button>
+
+                            <button
+                                type="button"
+                                onclick="insertVariable('phone')"
+                                class="variable-chip"
+                            >
+                                + phone
+                            </button>
+
+                            <button
+                                type="button"
+                                onclick="insertVariable('order_id')"
+                                class="variable-chip"
+                            >
+                                + order_id
+                            </button>
+
+                            <button
+                                type="button"
+                                onclick="insertVariable('tracking_url')"
+                                class="variable-chip"
+                            >
+                                + tracking_url
+                            </button>
+
+                        </div>
+
+                        <!-- CUSTOM VARIABLE -->
+
+                        <div class="custom-variable-box">
+
+                            <input
+                                type="text"
+                                id="custom-variable-input"
+                                placeholder="Enter custom variable"
+                            >
+
+                            <button
+                                type="button"
+                                onclick="addCustomVariable()"
+                                class="custom-variable-btn"
+                            >
+                                Add Variable
+                            </button>
+
+                        </div>
+
+                    </div>
+                <!-- SAVE -->
+
+                <button
+                    type="submit"
+                    class="save-btn"
+                >
+
+                    Save Template
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="template-builder-right">
+
+        <div class="preview-phone">
+
+            <div class="preview-screen">
+
+                <div class="preview-topbar">
+
+                    WhatsApp
+
+                </div>
+
+                <div class="preview-chat">
+
+                    <div
+                        class="preview-message"
+                        id="previewMessage"
+                    >
+
+                        <div
+                            id="previewHeader"
+                        ></div>
+
+                        <div
+                            id="previewText"
+                        >
+
+                            Your template preview will appear here.
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function toggleHeaderFields(){
+
+    const type =
+    document.getElementById(
+        "headerType"
+    ).value;
+
+    const textGroup =
+    document.getElementById(
+        "textHeaderGroup"
+    );
+
+    const fileGroup =
+    document.getElementById(
+        "fileHeaderGroup"
+    );
+
+    const fileInput =
+    document.getElementById(
+        "headerFile"
+    );
+
+    textGroup.style.display = "none";
+    fileGroup.style.display = "none";
+
+    fileInput.value = "";
+    fileInput.accept = "";
+
+    // TEXT
+
+    if(type === "text"){
+
+        textGroup.style.display = "block";
+    }
+
+    // IMAGE
+
+    else if(type === "image"){
+
+        fileGroup.style.display = "block";
+
+        fileInput.accept = "image/*";
+    }
+
+    // VIDEO
+
+    else if(type === "video"){
+
+        fileGroup.style.display = "block";
+
+        fileInput.accept = "video/*";
+    }
+
+    // DOCUMENT
+
+    else if(type === "document"){
+
+        fileGroup.style.display = "block";
+
+        fileInput.accept =
+            ".pdf,.doc,.docx";
+    }
+
+    updateHeaderPreview();
+};
+
+
+function updatePreview(){
+
+    let text =
+    document.getElementById(
+        "body_text"
+    ).value;
+
+    // SAMPLE PREVIEW DATA
+
+    const previewData = {
+
+        name: "John",
+        email: "john@example.com",
+        phone: "+91 9876543210",
+        country: "India",
+        currency: "INR",
+        timezone: "Asia/Kolkata",
+        order_id: "#45821",
+        tracking_url: "https://tracking-link.com"
+    };
+
+    // FIND VARIABLES
+
+    const matches = text.match(
+        /\{\{(.*?)\}\}/g
+    );
+
+    // REPLACE VARIABLES
+
+    if(matches){
+
+        matches.forEach(function(variable){
+
+            const cleanVariable = variable
+                .replace("{{", "")
+                .replace("}}", "")
+                .trim();
+
+            let value =
+                previewData[cleanVariable];
+
+            if(!value){
+
+                value =
+                    "[" +
+                    cleanVariable +
+                    "]";
+            }
+
+            text = text.split(
+                variable
+            ).join(
+                value
+            );
+        });
+    }
+
+    document.getElementById(
+        "previewText"
+    ).innerText =
+
+        text ||
+
+        "Your template preview will appear here.";
+
+    updateHeaderPreview();
+};
+
+
+function updateHeaderPreview(){
+
+    const type =
+    document.getElementById(
+        "headerType"
+    ).value;
+
+    const previewHeader =
+    document.getElementById(
+        "previewHeader"
+    );
+
+    previewHeader.innerHTML = "";
+
+    // TEXT HEADER
+
+    if(type === "text"){
+
+        const textInput =
+        document.querySelector(
+            'input[name="header_text"]'
+        );
+
+        const headerText =
+        textInput.value;
+
+        previewHeader.innerHTML =
+
+            '<div class="preview-text-header">' +
+
+            headerText +
+
+            '</div>';
+    }
+
+    // FILE HEADERS
+
+    else if(
+
+        type === "image" ||
+        type === "video" ||
+        type === "document"
+
+    ){
+
+        const file =
+        document.getElementById(
+            "headerFile"
+        ).files[0];
+
+        if(!file){
+
+            return;
+        }
+
+        // IMAGE
+
+        if(type === "image"){
+
+            const reader =
+            new FileReader();
+
+            reader.onload = function(e){
+
+                previewHeader.innerHTML =
+                    '<img src="' +
+                    e.target.result +
+                    '" class="preview-image">';
+            };
+
+            reader.readAsDataURL(file);
+        }
+
+        // VIDEO
+
+        else if(type === "video"){
+
+            const url =
+            URL.createObjectURL(file);
+
+            previewHeader.innerHTML =
+                '<video controls class="preview-video">' +
+                '<source src="' + url + '" type="' + file.type + '">' +
+                '</video>';
+        }
+
+        // DOCUMENT
+
+        else if(type === "document"){
+
+            previewHeader.innerHTML =
+                '<div class="preview-document">' +
+                '📄 ' + file.name +
+                '</div>';
+        }
+    }
+};
+
+
+function insertVariable(variableName){
+
+    const textarea =
+    document.getElementById(
+        "body_text"
+    );
+
+    const variableText =
+        "{{" +
+        variableName +
+        "}}";
+
+    textarea.value +=
+        " " +
+        variableText +
+        " ";
+
+    updatePreview();
+}
+
+
+function addCustomVariable(){
+
+    const input =
+    document.getElementById(
+        "custom-variable-input"
+    );
+
+    const variableName =
+        input.value.trim();
+
+    if(variableName === ""){
+
+        return;
+    }
+
+    insertVariable(variableName);
+
+    input.value = "";
+}
+
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function(){
+
+        updatePreview();
+
+        document
+        .getElementById(
+            "body_text"
+        )
+        .addEventListener(
+            "input",
+            updatePreview
+        );
+    }
+);
+
+</script>
+{% endblock %}

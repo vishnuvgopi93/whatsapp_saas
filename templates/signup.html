@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block title %}
+Signup
+{% endblock %}
+
+{% block topbar_navigation %}
+{% endblock %}
+
+{% block content %}
+
+<div class="auth-page">
+
+    <div class="signup-wrapper">
+
+        <!-- LEFT SIDE -->
+
+        <div class="signup-left">
+
+            <div class="signup-brand-badge">
+                🚀 AI Powered WhatsApp Automation
+            </div>
+
+            <h1>
+                Build Smarter
+                <span>
+                    Customer Communication
+                </span>
+            </h1>
+
+            <p>
+                Launch campaigns, automate conversations, manage customers and scale your WhatsApp business from one platform.
+            </p>
+
+            <div class="signup-features">
+
+                <div class="feature-item">
+                    ✅ Broadcast Messaging
+                </div>
+
+                <div class="feature-item">
+                    ✅ AI Auto Replies
+                </div>
+
+                <div class="feature-item">
+                    ✅ Smart Templates
+                </div>
+
+                <div class="feature-item">
+                    ✅ Real-Time Inbox
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+
+        <div class="signup-right">
+
+            <div class="signup-card">
+
+                <h2>
+                    Create Account
+                </h2>
+
+                <p class="signup-subtitle">
+                    Start your WhatsApp SaaS journey
+                </p>
+
+                {% include "partials/flash_messages.html" %}
+
+                <form
+                    method="POST"
+                    class="signup-form"
+                >
+
+                    <div class="form-group">
+
+                        <label>
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            name="name"
+                            placeholder="Enter your name"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            name="password"
+                            placeholder="Create password"
+                            required
+                        >
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="signup-btn"
+                    >
+
+                        Create Account
+
+                    </button>
+
+                </form>
+
+                <div class="signup-footer">
+
+                    Already have an account?
+
+                    <a href="{{ url_for('auth.login') }}">
+                        Login
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

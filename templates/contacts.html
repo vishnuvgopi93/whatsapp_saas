@@ -1,0 +1,611 @@
+{% extends "base.html" %}
+
+{% block title %}
+Contacts
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= HEADER ================= -->
+
+<div class="page-header">
+
+    <div>
+
+        <h1 class="page-title">
+            Contacts
+        </h1>
+
+        <p class="page-subtitle">
+            Manage your WhatsApp contacts and consent status.
+        </p>
+
+    </div>
+
+</div>
+
+<!-- ================= STATS ================= -->
+
+<div class="contacts-stats">
+
+    <!-- TOTAL -->
+
+    <div class="contact-stat-card">
+
+        <h2>
+                ALL </h2>
+            {{ total_contacts }}
+
+        </h2>
+
+        <p>
+                
+            Total Contacts
+
+        </p>
+
+    </div>
+
+    <!-- ACTIVE -->
+
+    <div class="contact-stat-card green">
+
+        <h2>
+                ACTIVE </h2>
+
+            {{active_contacts }}
+
+        </h2>
+
+        <p>
+
+            Opted In Users
+
+        </p>
+
+    </div>
+
+    <!-- BLOCKED -->
+
+    <div class="contact-stat-card red">
+
+        <h2>
+                BLOCKED </h2>      
+            
+            {{ blocked_contacts }}
+
+        </h2>
+
+        <p>
+
+            Opted Out Users
+
+        </p>
+
+    </div>
+
+</div>
+<!-- ================= TOP ACTIONS ================= -->
+
+<div class="top-actions">
+
+    <!-- SEARCH -->
+
+    <input
+        type="text"
+        id="contactSearch"
+        placeholder="Search contacts..."
+    >
+
+    <!-- ADD CONTACT -->
+
+    <button
+        class="primary-btn"
+        onclick="
+            document.getElementById(
+                'addContactModal'
+            ).style.display='flex'
+        "
+    >
+        + Add Contact
+    </button>
+
+</div>
+
+<form
+    method="POST"
+    action="/import-csv"
+    enctype="multipart/form-data"
+    style="display:flex; gap:10px;"
+>
+
+    <input
+        type="file"
+        name="csv_file"
+        accept=".csv"
+        required
+    >
+
+    <button
+        type="submit"
+        class="primary-btn"
+    >
+        Import CSV
+    </button>
+
+</form>
+<!-- ================= CONTACT TABLE ================= -->
+
+<div class="contacts-table-card">
+
+    <table class="contacts-table">
+
+        <thead>
+
+            <tr>
+
+                <th>
+                    Contact
+                </th>
+
+                <th>
+                    Phone
+                </th>
+
+                <th>
+                    Consent
+                </th>
+
+                <th>
+                    Actions
+                </th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="contactsTable">
+
+            {% for contact in contacts %}
+
+            <tr>
+
+                <!-- CONTACT -->
+
+                <td>
+
+                    <div class="contact-user">
+
+                        <div class="contact-avatar">
+
+                            {{ contact.name[0] }}
+
+                        </div>
+
+                        <div>
+
+                            <div class="contact-name">
+
+                                {{ contact.name }}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </td>
+
+                <!-- PHONE -->
+
+                <td>
+
+                    {{ contact.phone }}
+
+                </td>
+
+                <!-- CONSENT -->
+
+                <td>
+
+                    {% if contact.consent_status == "opted_in" %}
+
+                        <span class="status-badge green-badge">
+
+                            Opted In
+
+                        </span>
+
+                    {% elif contact.consent_status == "opted_out" %}
+
+                        <span class="status-badge red-badge">
+
+                            Opted Out
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="status-badge gray-badge">
+
+                            Unknown
+
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <!-- ACTIONS -->
+
+                <td>
+
+                    <div class="table-actions">
+
+                        <a
+                            href="/template-sender"
+                            class="table-btn send-btn"
+                        >
+                            Send
+                        </a>
+
+                        <a
+                            href="/delete-contact/{{ contact.id }}"
+                            class="table-btn delete-btn"
+                        >
+                            Delete
+                        </a>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<!-- ================= ADD CONTACT MODAL ================= -->
+
+<div
+    class="modal-overlay"
+    id="addContactModal"
+>
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <h2>
+                Add Contact
+            </h2>
+
+            <button
+                class="close-btn"
+                onclick="
+                    document.getElementById(
+                        'addContactModal'
+                    ).style.display='none'
+                "
+            >
+                ×
+            </button>
+
+        </div>
+
+        <form
+            method="POST"
+            action="/add-contact"
+            id="contactForm"
+        >
+
+            <!-- NAME -->
+
+            <div class="form-group">
+
+                <label>
+                    Name
+                </label>
+
+                <input
+                    type="text"
+                    name="name"
+                    required
+                >
+
+            </div>
+
+            <!-- PHONE -->
+
+            <div class="form-group">
+
+                <label>
+                    Phone
+                </label>
+
+                <div
+                    style="
+                        display:flex;
+                        gap:10px;
+                    "
+                >
+
+                    <!-- COUNTRY CODE -->
+
+                    <select
+                        id="country_code"
+                        style="width:180px;"
+                    >
+
+                        <option value="+91">+91 India</option>
+                        <option value="+1">+1 United States</option>
+                        <option value="+44">+44 United Kingdom</option>
+                        <option value="+971">+971 United Arab Emirates</option>
+                        <option value="+966">+966 Saudi Arabia</option>
+                        <option value="+974">+974 Qatar</option>
+                        <option value="+965">+965 Kuwait</option>
+                        <option value="+968">+968 Oman</option>
+                        <option value="+973">+973 Bahrain</option>
+                        <option value="+92">+92 Pakistan</option>
+                        <option value="+880">+880 Bangladesh</option>
+                        <option value="+94">+94 Sri Lanka</option>
+                        <option value="+86">+86 China</option>
+                        <option value="+81">+81 Japan</option>
+                        <option value="+82">+82 South Korea</option>
+                        <option value="+65">+65 Singapore</option>
+                        <option value="+60">+60 Malaysia</option>
+                        <option value="+66">+66 Thailand</option>
+                        <option value="+61">+61 Australia</option>
+                        <option value="+64">+64 New Zealand</option>
+                        <option value="+49">+49 Germany</option>
+                        <option value="+33">+33 France</option>
+                        <option value="+39">+39 Italy</option>
+                        <option value="+34">+34 Spain</option>
+                        <option value="+7">+7 Russia</option>
+                        <option value="+55">+55 Brazil</option>
+                        <option value="+52">+52 Mexico</option>
+                        <option value="+27">+27 South Africa</option>
+
+                    </select>
+
+                    <!-- LOCAL NUMBER -->
+
+                    <input
+                        type="text"
+                        id="local_phone"
+                        placeholder="Phone Number"
+                        required
+                        style="flex:1;"
+                    >
+
+                </div>
+
+                <!-- FINAL PHONE -->
+
+                <input
+                    type="hidden"
+                    name="phone"
+                    id="final_phone"
+                >
+
+            </div>
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+
+                <label>
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    name="email"
+                >
+
+            </div>
+
+            <!-- CONSENT -->
+
+            <div class="form-group">
+
+                <label>
+                    Consent Status
+                </label>
+
+                <select name="consent_status">
+
+                    <option value="opted_in">
+                        Opted In
+                    </option>
+
+                    <option value="opted_out">
+                        Opted Out
+                    </option>
+
+                    <option value="unknown">
+                        Unknown
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- BUTTON -->
+
+            <button
+                type="submit"
+                class="primary-btn"
+                style="width:100%;"
+            >
+                Save Contact
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- ================= SEARCH SCRIPT ================= -->
+
+<script>
+
+    const searchInput =
+    document.getElementById(
+        "contactSearch"
+    );
+
+    searchInput.addEventListener(
+
+        "keyup",
+
+        function () {
+
+            const value =
+            this.value.toLowerCase();
+
+            const rows =
+            document.querySelectorAll(
+                "#contactsTable tr"
+            );
+
+            rows.forEach(
+
+                function(row){
+
+                    row.style.display =
+                    row.innerText
+                    .toLowerCase()
+                    .includes(value)
+
+                    ? ""
+
+                    : "none";
+                }
+            );
+        }
+    );
+
+</script>
+
+<script>
+
+const PHONE_LENGTHS = {
+
+    "91": 10,
+    "1": 10,
+    "44": 10,
+    "971": 9,
+    "966": 9,
+    "974": 8,
+    "965": 8,
+    "968": 8,
+    "973": 8,
+    "92": 10,
+    "880": 10,
+    "94": 9,
+    "86": 11,
+    "81": 10,
+    "82": 10,
+    "65": 8,
+    "60": 9,
+    "66": 9,
+    "61": 9,
+    "64": 9,
+    "49": 10,
+    "33": 9,
+    "39": 10,
+    "34": 9,
+    "7": 10,
+    "55": 11,
+    "52": 10,
+    "27": 9
+};
+
+document.getElementById(
+    "contactForm"
+).addEventListener(
+    "submit",
+    function (event) {
+
+        const countryCode =
+        document.getElementById(
+            "country_code"
+        ).value.replace("+", "");
+
+        const localPhoneInput =
+        document.getElementById(
+            "local_phone"
+        );
+
+        const localPhone =
+        localPhoneInput.value.trim();
+
+        localPhoneInput.style.border = "";
+
+        // BLOCK LEADING ZERO
+
+        if (localPhone.startsWith("0")) {
+
+            event.preventDefault();
+
+            localPhoneInput.style.border =
+            "2px solid red";
+
+            localPhoneInput.focus();
+
+            return;
+        }
+
+        // DIGITS ONLY
+
+        if (!/^[0-9]+$/.test(localPhone)) {
+
+            event.preventDefault();
+
+            localPhoneInput.style.border =
+            "2px solid red";
+
+            localPhoneInput.focus();
+
+            return;
+        }
+
+        // LENGTH VALIDATION
+
+        const requiredLength =
+        PHONE_LENGTHS[countryCode];
+
+        if (
+            requiredLength &&
+            localPhone.length !== requiredLength
+        ) {
+
+            event.preventDefault();
+
+            localPhoneInput.style.border =
+            "2px solid red";
+
+            localPhoneInput.focus();
+
+            return;
+        }
+
+        // FINAL PHONE
+
+        document.getElementById(
+            "final_phone"
+        ).value =
+        "+" + countryCode + localPhone;
+    }
+);
+
+</script>
+
+{% endblock %}

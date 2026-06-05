@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+
+{% block title %}
+Campaigns
+{% endblock %}
+
+{% block content %}
+
+<!-- HEADER -->
+
+<div class="page-header">
+
+    <div>
+
+        <h1 class="page-title">
+
+            Campaigns
+
+        </h1>
+
+        <p class="page-subtitle">
+
+            Launch WhatsApp campaigns
+            and track performance.
+
+        </p>
+
+    </div>
+
+</div>
+
+<!-- CAMPAIGN LAYOUT -->
+
+<div class="campaign-layout">
+
+    <!-- CREATE CAMPAIGN -->
+
+    <div class="campaign-form-card">
+
+        <div class="card-header">
+
+            <h2>
+                Start New Campaign
+            </h2>
+
+        </div>
+
+        <form
+            method="POST"
+            action="/start-campaign"
+            class="campaign-form"
+        >
+
+            <!-- NAME -->
+
+            <div class="form-group">
+
+                <label>
+                    Campaign Name
+                </label>
+
+                <input
+                    type="text"
+                    name="campaign_name"
+                    placeholder="Enter campaign name"
+                    required
+                >
+
+            </div>
+
+            <!-- TEMPLATE -->
+
+            <div class="form-group">
+
+                <label>
+                    Select Template
+                </label>
+
+                <select
+                    name="template_id"
+                    required
+                >
+
+                    {% for template in templates %}
+
+                        <option
+                            value="{{ template.id }}"
+                        >
+
+                            {{ template.name }}
+                            -
+                            {{ template.category }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <!-- BUTTON -->
+
+            <button
+                type="submit"
+                class="campaign-btn"
+            >
+
+                Launch Campaign
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- CAMPAIGN HISTORY -->
+
+    <div class="campaign-history-card">
+
+        <div class="card-header">
+
+            <h2>
+                Campaign History
+            </h2>
+
+        </div>
+
+        {% if campaigns %}
+
+            <div class="campaign-history-list">
+
+                {% for campaign in campaigns %}
+
+                    <div class="campaign-history-item">
+
+                        <!-- LEFT -->
+
+                        <div>
+
+                            <h3>
+
+                                {{ campaign.name }}
+
+                            </h3>
+
+                            <p>
+
+                                Template:
+                                {{ campaign.template_name }}
+
+                            </p>
+
+                            <span class="campaign-category">
+
+                                {{ campaign.category }}
+
+                            </span>
+
+                        </div>
+
+                        <!-- RIGHT -->
+
+                        <div class="campaign-stats">
+
+                            <div class="campaign-stat">
+
+                                <strong>
+                                    {{
+                                        get_campaign_sent_count(
+                                            campaign.id
+                                        )
+                                    }}
+                                </strong>
+
+                                <span>
+                                    Sent
+                                </span>
+
+                            </div>
+
+                            <div class="campaign-stat">
+
+                                <strong>
+                                    {{
+                                        get_campaign_delivered_count(
+                                            campaign.id
+                                        )
+                                    }}
+                                </strong>
+
+                                <span>
+                                    Delivered
+                                </span>
+
+                            </div>
+
+                            <div class="campaign-stat">
+
+                                <strong>
+                                    {{
+                                        get_campaign_read_count(
+                                            campaign.id
+                                        )
+                                    }}
+                                </strong>
+
+                                <span>
+                                    Read
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+
+                No campaigns found.
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}
